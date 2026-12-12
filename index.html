@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ban FanDuel</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; font: 1.125rem/1.6 system-ui, sans-serif; }
+    h1 { font-size: 2.25rem; line-height: 1.2; }
+    iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .fine, footer { font-size: 0.875rem; opacity: 0.7; }
+    footer { margin-top: 3rem; }
+    .help { background: #f6e2a6; color: #1f1a0a; border-radius: 6px; padding: 0.25rem 1.25rem; }
+    .help a { color: inherit; }
+    .consent { position: fixed; inset: auto 0 0 0; padding: 0.75rem 1.25rem; background: Canvas; border-top: 1px solid; font-size: 0.875rem; text-align: center; }
+    .consent button { font: inherit; padding: 0.25rem 1rem; margin: 0 0.25rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FanDuel, DraftKings and online betting are destroying lives.</h1>
+    <aside class="help">
+      <p>If gambling is hurting you or someone you know, call or text the <a href="https://www.ncpgambling.org/">National Council on Problem Gambling</a> helpline at <a href="tel:1-800-697-3738">1-800-MY-RESET</a>.</p>
+      <p class="fine">The author of this site has not verified these resources.</p>
+    </aside>
+    <p>Sports gambling is now in every pocket, open all day and advertised during every game. It comes from sportsbooks like FanDuel, DraftKings, BetMGM, Caesars, Fanatics and bet365, and from apps like Robinhood, Kalshi and Polymarket that offer sports wagers as &ldquo;event contracts.&rdquo; People are losing their savings, their relationships and their futures.</p>
+    <p><strong>Sports gambling needs much stronger regulation, or it should be banned.</strong></p>
+
+    <h2>Watch</h2>
+    <iframe src="https://www.youtube-nocookie.com/embed/0RslSpHL0vc"
+            title="60 Minutes: How ex-Raptors forward Jontay Porter bet on his games"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+    <p><a href="https://www.youtube.com/watch?v=0RslSpHL0vc">60 Minutes: How ex-Raptors forward Jontay Porter bet on his games, what happened when he was caught</a></p>
+
+    <iframe src="https://www.youtube-nocookie.com/embed/l8IyGjdY1sg"
+            title="ProPublica: I Bet like a Problem Gambler (On Purpose.) DraftKings Made Me a VIP."
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+    <p><a href="https://www.youtube.com/watch?v=l8IyGjdY1sg">ProPublica: I Bet like a Problem Gambler (On Purpose.) DraftKings Made Me a VIP.</a></p>
+  </main>
+  <footer>An independent opinion page. Not affiliated with any company named here, CBS News or ProPublica. <a href="#" id="cookie-settings">Cookie settings</a></footer>
+  <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+    <p>May we use Google Analytics to count visits? It sets cookies and also records details such as your approximate location, device type and the site you came from. It only runs if you accept.</p>
+    <button type="button" id="accept">Accept</button>
+    <button type="button" id="decline">Decline</button>
+  </div>
+  <script>
+    const ID = 'G-6C5D3NT3K7';
+    const banner = document.getElementById('consent');
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    function startAnalytics() {
+      window['ga-disable-' + ID] = false;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+      document.head.appendChild(script);
+      gtag('js', new Date());
+      gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    }
+
+    function removeCookies() {
+      window['ga-disable-' + ID] = true;
+      for (const cookie of document.cookie.split('; ')) {
+        const name = cookie.split('=')[0];
+        if (!name.startsWith('_ga')) continue;
+        for (const domain of ['', '; domain=.' + location.hostname]) {
+          document.cookie = name + '=; max-age=0; path=/' + domain;
+        }
+      }
+    }
+
+    document.getElementById('accept').onclick = () => {
+      localStorage.setItem('consent', 'yes');
+      banner.hidden = true;
+      startAnalytics();
+    };
+    document.getElementById('decline').onclick = () => {
+      localStorage.setItem('consent', 'no');
+      banner.hidden = true;
+      removeCookies();
+    };
+    document.getElementById('cookie-settings').onclick = (event) => {
+      event.preventDefault();
+      banner.hidden = false;
+    };
+
+    const choice = localStorage.getItem('consent');
+    if (choice === 'yes') startAnalytics();
+    else if (choice !== 'no') banner.hidden = false;
+  </script>
+</body>
+</html>
